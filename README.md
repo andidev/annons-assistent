@@ -1,13 +1,16 @@
 # Annons-assistent
 
-En Claude-plugin som hjälper dig lägga upp annonser på Blocket (och senare Tradera) i ett samtal
+En Claude-plugin som hjälper dig lägga upp annonser på Blocket, Tradera eller båda i ett samtal
 på svenska. Claude ber om bilder via mobilen med
 [SnapToCursor](https://github.com/andidev/snap-to-cursor), fixar bilderna, tar reda på vad
-saken är, tar fram priser, skriver annonstexten och fyller i annonsen. Du granskar och
+saken är, tar fram priser, föreslår frakt med länkar till reglerna, skriver annonstexten och
+fyller i annonsen. Claude kommer ihåg dina val (sajt, auktion eller fast pris, frakt) och
+föreslår dem nästa gång. Du granskar och
 publicerar själv.
 
-> **Första versionen, under provning.** Blocket fungerar; Tradera kommer senare. Se
-> [designen](docs/superpowers/specs/2026-12-12-annonsassistent-design.md).
+> **Under provning.** Blocket och Tradera fungerar. Se
+> [designen](docs/superpowers/specs/2026-12-12-annonsassistent-design.md) och
+> [fas 2: Tradera och frakt](docs/superpowers/specs/2026-12-12-fas-2-tradera-frakt-design.md).
 
 ## Det här behöver du
 
@@ -23,7 +26,7 @@ publicerar själv.
 Installera Annons-assistent från https://github.com/andidev/annons-assistent åt mig.
 Följ "Installationsinstruktioner för Claude" i repots README. Prata svenska med mig.
 Gör allt du kan själv och guida mig steg för steg genom det jag måste göra själv:
-SnapToCursor och mobilen, Claude i Chrome och inloggning på Blocket.
+SnapToCursor och mobilen, Claude i Chrome och inloggning på Blocket och Tradera.
 Avsluta med att be om en provbild från mobilen så att vi vet att allt fungerar.
 ```
 
@@ -55,5 +58,12 @@ skapar den). Säg sedan till exempel:
 Jag vill lägga upp en ny annons.
 ```
 
-Claude leder dig genom bilder, pris och text och fyller i annonsen på Blocket. Claude publicerar
-aldrig och betalar aldrig något: det gör du själv när du granskat.
+Claude leder dig genom bilder, pris, frakt och text och fyller i annonsen på Blocket, Tradera
+eller båda. Claude publicerar aldrig, startar aldrig en auktion och betalar aldrig något: det
+gör du själv när du granskat.
+
+Vill du lägga en annons du redan gjort på den andra sajten, säg det:
+
+```text
+Lägg skrivaren på Tradera också.
+```

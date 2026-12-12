@@ -35,3 +35,8 @@ def test_skill_lankar_finns():
         text = skill.read_text(encoding="utf-8")
         for lank in re.findall(r"referens/[\w-]+\.md", text):
             assert (skill.parent / lank).exists(), f"{skill}: {lank} saknas"
+
+
+def test_version_fas_2():
+    plugin = json.loads((ROT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert plugin["version"] == "0.3.0"

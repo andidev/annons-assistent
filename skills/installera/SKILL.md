@@ -70,10 +70,10 @@ Kontrollera att Claude i Chromes verktyg finns och att en webbläsare är anslut
 
 Om inte: be användaren installera tillägget **Claude** i Google Chrome från Chrome Web Store,
 logga in i tillägget med samma Claude-konto och ansluta det. Finns flera webbläsare, låt
-användaren välja den hen använder till Blocket.
+användaren välja den hen använder till Blocket och Tradera.
 
-Be användaren gå till blocket.se i den webbläsaren och **logga in**, och själv svara på
-eventuell cookie-ruta. Klicka aldrig i cookie-rutor eller inloggning åt användaren.
+Be användaren gå till blocket.se (och tradera.com, om hen säljer där) i den webbläsaren och
+**logga in**, och själv svara på eventuella cookie-rutor. Klicka aldrig i cookie-rutor eller inloggning åt användaren.
 
 ## 5. Provbild
 

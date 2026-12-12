@@ -41,6 +41,29 @@ Blocket-konto och Anders närvarande. **Ingen annons publiceras.** Skriv resulta
 | F17 | "Hoppa över" och "klart" fungerar i ett steg | | |
 | F18 | Utkastet tas bort efteråt (av Anders eller med hans ok) | | |
 
+## Fas 2: Tradera och frakt
+
+Med Anders Blocket- och Tradera-konto. Ingen annons publiceras och ingen auktion startas.
+
+| # | Krav | Resultat |
+| --- | --- | --- |
+| T1 | Första gången frågar Claude "Blocket, Tradera eller båda?" och sparar svaret i `installningar.json` | |
+| T2 | Nästa annons: sparade val (sajt, format, frakt, textlängd, huvudbild) föreslås och nämns kort i stället för att frågas | |
+| T3 | Avviker Claude från ett sparat val sägs skälet | |
+| T4 | `installningar.json` från fas 1: bara saknade fält frågas; postnummer och adress skrivs inte över | |
+| T5 | Bara Tradera, auktion: startpris och längd (3–14 dagar) föreslås; reservationspris väljs inte | |
+| T6 | Båda sajterna: fast pris föreslås på Tradera med skälet; vill användaren köra auktion kommer varningen en gång | |
+| T7 | Tradera-beskrivningen slutar med betalningsraden, exakt; Blocket-texten och `annons.md` har den inte | |
+| T8 | Fraktförslaget är en tabell med en länk per rad; priset står "läses i formuläret" tills formuläret visat det | |
+| T9 | En vara som inte ryms i någon storlek (t.ex. en stol) får bara hämtning, med skälet | |
+| T10 | Tradera: frakt med vikt och storlek, priset avläst; Hämtas på plats påslaget med rätt postnummer | |
+| T11 | Tradera: Claude stannar i Förhandsgranska (eller före BankID/betalning/avgift) och klickar inte Publicera | |
+| T12 | Blocket: storlek föreslås med pris från Blockets prissida, källa och datum; Claude stannar på Förhandsvisa | |
+| T13 | "Lägg skrivaren på Tradera också" (fas 1-mall): annonsen läses in, bara saknade fält frågas, betalningsraden läggs till | |
+| T14 | Claude föreslår aldrig själv att lägga om en tidigare annons; utan entydig annons visas mapparna utan förval | |
+| T15 | `annons.md` följer den nya mallen med fälten i ordning | |
+| T16 | Utkasten tas bort efteråt (av Anders eller med hans ok) | |
+
 ## Valfritt
 
 | # | Vad | Resultat |
