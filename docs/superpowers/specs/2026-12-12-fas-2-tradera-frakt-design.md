@@ -62,21 +62,41 @@ iPhone eller Android. Användaren loggar in på Tradera själv, på samma sätt 
 
 Användaren valde A.
 
-## Inställningar
+## Inställningar och tidigare val
 
-`<Annonser>/installningar.json` får två nya fält. De frågas första gången de behövs och sparas:
+**Princip: tidigare val kommer ihåg och föreslås som standard, om det inte finns en anledning
+till något annat.** Det gäller alla val användaren gör i flödet, inte bara postnummer och
+plattform.
+
+`<Annonser>/installningar.json` sparar det senaste valet för varje sak. Fälten frågas första
+gången de behövs, eller sparas när användaren gör ett val, och skrivs över varje gång användaren
+väljer något annat:
 
 ```json
 {
   "postnummer": "12345",
   "adress": "Gatan 1, 123 45 Orten",
   "plattform": "blocket | tradera | båda",
-  "tradera_format": "auktion | fast pris"
+  "tradera_format": "auktion | fast pris",
+  "auktionslangd_dagar": 7,
+  "frakt": "bara hämtning | skickas",
+  "fraktsatt": {"blocket": "…", "tradera": "PostNord Ombud"},
+  "textlangd": "kort | mellan | utförlig",
+  "huvudbild": "grundfix | suddig | vit"
 }
 ```
 
-Saknas ett fält frågar Claude bara efter det fältet. Claude nämner kort vad som används ("Jag
-lägger den på Blocket och Tradera som vanligt") och användaren kan byta för just den annonsen.
+Så används de:
+
+- **Föreslå det senaste valet** och nämn det kort i stället för att fråga: "Jag lägger den på
+  Blocket och Tradera som vanligt", "Mellanlånga texten är markerad som förslag, som förra
+  gången". Användaren kan byta för just den annonsen med ett ord.
+- **Avvik bara med ett skäl, och säg skälet.** Exempel: varan är för stor för det fraktsätt som
+  användes senast; priserna spretar så auktion passar bättre än fast pris; huvudbilden blev bäst
+  utan bakgrundsbyte eftersom modellen missade en del av varan.
+- **Sparat val ersätter inte att visa alternativen** där användaren ändå väljer bland förslag
+  (de tre texterna och bildvarianterna visas fortfarande, men det senaste valet föreslås).
+- **Saknas ett fält** frågar Claude bara efter det fältet.
 
 ## Flödet (ändringar mot fas 1)
 
@@ -118,7 +138,7 @@ Hämtning står alltid med. Frakt står med om användaren valt frakt.
 
 ### 5b. Frakt (nytt)
 
-Frågas en gång per vara, tillsammans med frågorna efter bilderna, som i fas 1. Väljer användaren
+Föreslås utifrån förra valet (`frakt`, `fraktsatt`) och bekräftas i samma fråga som efter bilderna. Utan sparat val frågas det en gång per vara. Väljer användaren
 frakt:
 
 1. Claude uppskattar **paketets** storlek och vikt (varan plus kartong och skydd) från bilderna
@@ -242,7 +262,7 @@ Startvärden (kontrolleras och kompletteras när filen skrivs):
 - Tradera-raden om betalning står alltid med.
 - Fraktpriser kommer från formuläret. Referensfilen har bara regler.
 - Varje föreslaget fraktsätt har en länk till sina regler.
-- Sparade val (plattform, format, postnummer) frågas inte igen.
+- Sparade val föreslås som standard och frågas inte igen; avvikelser har ett skäl som sägs (se Inställningar och tidigare val).
 
 ## Test
 
