@@ -16,7 +16,7 @@ programmerare. Målet är att det ska gå **snabbare och lättare än att göra 
   Syns en avgift, säg vad den kostar.
 - **Rör aldrig varans pixlar.** Bara uppräktning, beskärning, globalt ljus, kontrast och värme,
   och bakgrund runt varan. Ingen retuschering av skador, inga genererade detaljer.
-- **Hämtning på plats är alltid tillåten.** Fråga om frakt per vara.
+- **Hämtning på plats är alltid tillåten.** Frakt föreslås enligt steg 5b.
 - **Märk alltid priser** som *begärt pris*, *slutpris* eller *nypris*.
 - **Läs webbsidan som den ser ut nu.** Lita inte på var fälten låg förra gången.
 - **Cookie-rutor, inloggning och BankID** gör användaren själv. Be om det och vänta.
@@ -96,7 +96,8 @@ förbered dem.
 
 Utgå från bilderna och det användaren sagt. Ta fram typ, märke, modell och vid behov årsmodell
 eller storlek. Läs gärna av typskyltar och etiketter. Är du osäker, fråga. Saknar varan märke
-(no-name) är det okej, men låt användaren bekräfta. Heter annonsmappen fortfarande
+(no-name) är det okej, men låt användaren bekräfta. Ta också fram **ungefärliga mått och vikt**
+när de går att hitta (till exempel tillverkarens uppgifter för modellen); de behövs för frakten. Heter annonsmappen fortfarande
 `… ny annons`, döp om den till `<ÅÅÅÅ-MM-DD> <vara>` (till exempel `2026-12-12 Husqvarna
 gräsklippare`).
 
@@ -111,6 +112,27 @@ Se [referens/pris.md](referens/pris.md).
 ## Steg 5: Text
 
 Se [referens/text.md](referens/text.md).
+
+## Steg 5b: Frakt
+
+Föreslå frakt utifrån förra valet (`frakt`, `fraktsatt`) i samma fråga som efter bilderna
+("Ska den skickas i Medium som förra gången, eller bara hämtning?"). Utan sparat val frågar du
+en gång per vara. Väljer användaren frakt:
+
+1. Uppskatta **paketets** storlek och vikt (varan plus kartong och skydd) från bilderna och
+   måtten från steg 2.
+2. Välj storlek enligt [referens/frakt.md](referens/frakt.md). Ryms varan inte i någon storlek:
+   föreslå bara hämtning och säg varför.
+3. Visa förslaget för varje vald sajt, med **en länk per rad** till reglerna:
+
+   | Sajt | Fraktsätt | Storlek | Pris | Källa |
+   | --- | --- | --- | --- | --- |
+   | Tradera | köparen väljer (DSV, DHL, Instabox, PostNord) | Medium, 2 kg | läses i formuläret | [Tradera – Frakt](https://info.tradera.com/frakt/) |
+
+4. Priset **läses i formuläret** när annonsen fylls i, och tabellen uppdateras då. Innan dess
+   står det "läses i formuläret", aldrig ett pris ur minnet. Visar formuläret inget pris före
+   stoppet (Blocket), läs sajtens prissida och skriv "<pris> enligt Blockets prissida <datum>".
+5. "Bara hämtning" finns alltid. Spara valet i `frakt` och `fraktsatt`.
 
 ## Steg 6: Fyll i annonsen på Blocket
 

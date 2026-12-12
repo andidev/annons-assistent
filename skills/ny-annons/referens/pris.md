@@ -39,4 +39,21 @@ Föreslå sedan ett **intervall och ett pris** med en mening om varför. Till ex
 ligger på 1 000–1 400 kr för samma skick. Jag föreslår 1 300 kr; det går att sänka sen." Fråga
 vilket pris användaren vill ha.
 
+## Tradera: auktion eller fast pris
+
+Bara när Tradera är vald.
+
+- **Format** från `tradera_format`, annars frågar du första gången ("Brukar du köra auktion
+  eller fast pris på Tradera?") och sparar svaret. Du får föreslå det andra formatet för en viss
+  vara, med ett skäl: auktion när slutpriserna spretar, fast pris när de ligger samlat.
+- **Auktion:** föreslå startpris utifrån slutpriserna och längd från `auktionslangd_dagar`
+  (Tradera tillåter 3–14 dagar). Starta aldrig auktionen och välj aldrig reservationspris (det
+  kostar).
+- **Fast pris:** föreslå priset som för Blocket.
+- **På båda sajterna:** samma begärda pris på Blocket som fast pris på Tradera, om användaren
+  inte säger annat. Föreslå **fast pris** på Tradera även om standardvalet är auktion, och säg
+  skälet: en auktion med bud går inte att dra tillbaka om varan säljs på Blocket. Vill användaren
+  ändå köra auktion, säg en gång: "Säljs den på Blocket medan auktionen har bud måste du ändå
+  sälja till högstbjudande på Tradera." Spara inte det här undantaget som nytt standardformat.
+
 Spara tabellen till `annons.md`.

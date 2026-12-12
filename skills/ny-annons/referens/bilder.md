@@ -96,8 +96,9 @@ saknar en del. Säger kommandot att det inte hittade någon vara eller att varan
 bilden, hoppa över varianterna och säg det kort.
 
 Visa huvudbilden i **en** jämförelse med etiketterna `Före,Grundfix,Suddig bakgrund,Vit bakgrund`
-(bara de som är kvar), och de andra bildernas före och efter i samma meddelande. Låt användaren
-välja huvudbild och använd samma stil för de andra bilderna om hen vill.
+(bara de som är kvar), och de andra bildernas före och efter i samma meddelande. Markera varianten från
+`huvudbild` som förvald. Låt användaren välja huvudbild, spara valet i `huvudbild` och använd samma
+stil för de andra bilderna om hen vill.
 
-**Bildordning:** första bilden blir huvudbild på Blocket. Föreslå helhetsbilden först och
+**Bildordning:** första bilden blir huvudbild på Blocket och Tradera. Föreslå helhetsbilden först och
 fråga om ordningen är bra.

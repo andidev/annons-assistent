@@ -44,3 +44,29 @@ def test_princip_tidigare_val():
 def test_saknade_falt_fragas_ensamma():
     text = _las("skills/ny-annons/SKILL.md")
     assert "bara efter det fältet" in text and "Skriv aldrig över" in text
+
+
+BETALNINGSRAD = ("Betalning sker via Traderas betalning, även vid hämtning. "
+                 "Varan ska vara betald innan den hämtas.")
+MALLFALT = ["Datum", "Pris", "Skick", "Kategori Blocket", "Kategori Tradera", "Frakt",
+            "Paket", "Bilder (i ordning)", "Blocket", "Tradera"]
+
+
+def test_tradera_betalningsrad_i_text():
+    assert BETALNINGSRAD in _las("skills/ny-annons/referens/text.md")
+
+
+def test_annons_mall_har_falten_i_ordning():
+    mall = _las("skills/ny-annons/referens/text.md").split("## Mall för annons.md", 1)[1]
+    platser = [mall.index(f"- {f}:") for f in MALLFALT]
+    assert platser == sorted(platser)
+
+
+def test_bada_sajterna_fast_pris():
+    text = _las("skills/ny-annons/referens/pris.md")
+    assert "auktion" in text and "fast pris" in text and "båda sajterna" in text
+
+
+def test_frakt_steg_lankar_och_formularpris():
+    text = _las("skills/ny-annons/SKILL.md")
+    assert "referens/frakt.md" in text and "läses i formuläret" in text
