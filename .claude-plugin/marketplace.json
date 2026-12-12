@@ -1,0 +1,11 @@
+{
+  "name": "annons-assistent",
+  "owner": { "name": "Anders Steiner" },
+  "plugins": [
+    {
+      "name": "annons-assistent",
+      "source": "./",
+      "description": "Lägg upp annonser på Blocket i ett samtal på svenska."
+    }
+  ]
+}
