@@ -1,0 +1,8 @@
+{
+  "name": "annons-assistent",
+  "version": "0.1.0",
+  "description": "Lägg upp annonser på Blocket i ett samtal på svenska: bilder via mobilen, bildfix, pris, text och ifyllt formulär. Claude publicerar aldrig själv.",
+  "author": { "name": "Anders Steiner" },
+  "homepage": "https://github.com/andidev/annons-assistent",
+  "license": "Apache-2.0"
+}
