@@ -52,7 +52,12 @@ på allt.
 ## Användare och miljö
 
 - Användare: Anders pappa. Talar svenska, är van att sälja på Blocket och Tradera och har egen
-  erfarenhet av priser.
+  erfarenhet av priser. Anders använder den också.
+- **Datorer:** Windows (pappan) och macOS (Anders). Båda ska fungera fullt ut.
+- **Mobiler:** både Android och iPhone. iPhone-bilder kan komma som HEIC, så bildskripten måste
+  läsa HEIC (och JPEG/PNG).
+- **Installation:** pappan installerar själv genom att klistra in en färdig prompt (står i
+  repots README) i Code-fliken. Claude gör det som går och guidar honom genom resten.
 - Claude-appen på hans dator, **Code-fliken** (kan köra lokala skript och MCP-servrar).
 - **SnapToCursor** installerad på datorn, mobilen parkopplad, MCP-servern tillagd i Claude
   (`request_photo` m.fl., se snap-to-cursor README).
@@ -162,6 +167,31 @@ läggas upp på Tradera senare (*"lägg samma på Tradera"*) utan att göra om a
   provas tidigt i fas 1 så att det blir känt direkt.
 - **Bilderna från SnapToCursor:** `request_photo` ger både bilden och filens sökväg, så skripten
   läser originalen direkt. Ingen ändring i SnapToCursor behövs.
+
+- **Publikt repo** (Anders): pluginen installeras direkt från GitHub utan konto.
+
+## Installation
+
+README:n har en prompt som pappan klistrar in i Code-fliken. Claude ska då:
+1. Installera pluginen från `andidev/annons-assistent`.
+2. Se till att Python och bildskriptens beroenden finns (inkl. bakgrundsmodellen och
+   HEIC-stöd), på Windows och macOS.
+3. Kolla att SnapToCursor är installerat och kopplat som MCP-server; annars guida honom att
+   ladda ner det, para ihop mobilen och lägga till servern.
+4. Kolla att Claude i Chrome är anslutet; annars guida honom att installera tillägget.
+5. Avsluta med en kort provkörning: be om en bild via mobilen och visa att den kom fram.
+
+Det Claude inte får göra själv (godkänna behörigheter, installera webbläsartillägg, logga in)
+gör han, med tydliga instruktioner på svenska. Prompten ska fungera även när den körs igen, så
+den också kan användas för att uppdatera.
+
+## Test
+
+- Bildskripten testas automatiskt med testbilder (inkl. HEIC) på Windows och macOS.
+- Ifyllningen på Blocket testas med **Anders Blocket-konto**, med Anders närvarande. Testet
+  fyller bara i: **ingen annons publiceras under test**, och Claude avbryter/tar bort utkastet
+  efteråt om sajten sparat ett.
+- Bilduppladdningen via Claude i Chrome provas först av allt i fas 1.
 
 ## Faser
 
