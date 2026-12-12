@@ -47,7 +47,7 @@ på allt.
 - **Felaktig prisbild.** Pågående annonser och begärda priser får aldrig presenteras som
   försäljningspriser.
 - **Kostnader han inte valt.** Claude väljer aldrig betalda tillval (lyft, toppannons o.d.) och
-  stannar och säger till om annonsen kostar pengar.
+  säger alltid vad annonsen kostar innan han går vidare.
 
 ## Användare och miljö
 
@@ -135,8 +135,8 @@ läggas upp på Tradera senare (*"lägg samma på Tradera"*) utan att göra om a
 ## Regler
 
 - Svenska i allt mot användaren.
-- Aldrig publicera, betala, eller välja betalda tillval. Annons som kostar pengar → stanna och
-  säg till.
+- Aldrig publicera, betala, eller välja betalda tillval. Kostar annonsen pengar: fyll i allt,
+  stanna på granska-/betalningssteget och säg vad det kostar.
 - Hämtning på plats är alltid tillåten. Frakt frågas per vara (vissa saker vill han inte skicka).
 - **Tradera:** beskrivningen avslutas med att betalning sker via Traderas betalning även vid
   hämtning, och att varan ska vara betald innan den hämtas.
@@ -152,7 +152,16 @@ läggas upp på Tradera senare (*"lägg samma på Tradera"*) utan att göra om a
 - **Läsa sidan live istället för fasta skript** (Claudes förslag, godkänt): långsammare per
   annons men slutar inte fungera när Blocket ändrar sin sida.
 - **Eget repo** för pluginen, inte i snap-to-cursor (Claudes beslut): det är ett eget verktyg
-  som bara använder SnapToCursor. Den här designen flyttas dit när repot skapas.
+  som bara använder SnapToCursor (`andidev/annons-assistent`).
+- **Annons som kostar pengar** (Claudes beslut): Claude fyller i allt och stannar på Blockets
+  granska-/betalningssteg, säger vad det kostar och låter honom välja. Att stanna redan vid
+  första avgiftstecknet skulle göra att flödet sällan blir klart, eftersom många privatannonser
+  kostar pengar.
+- **Om bilduppladdning via Claude i Chrome inte fungerar pålitligt** (Claudes beslut): Claude
+  fyller i resten och säger vilka filer han ska dra in och i vilken ordning. Uppladdningen
+  provas tidigt i fas 1 så att det blir känt direkt.
+- **Bilderna från SnapToCursor:** `request_photo` ger både bilden och filens sökväg, så skripten
+  läser originalen direkt. Ingen ändring i SnapToCursor behövs.
 
 ## Faser
 
