@@ -70,3 +70,23 @@ def test_bada_sajterna_fast_pris():
 def test_frakt_steg_lankar_och_formularpris():
     text = _las("skills/ny-annons/SKILL.md")
     assert "referens/frakt.md" in text and "läses i formuläret" in text
+
+
+def test_tradera_referens_lankad_och_stannar():
+    skill = _las("skills/ny-annons/SKILL.md")
+    tradera = _las("skills/ny-annons/referens/tradera.md")
+    assert "referens/tradera.md" in skill
+    assert "startar aldrig" in tradera.lower() or "aldrig starta" in tradera.lower()
+
+
+def test_tradera_stannar_fore_bankid():
+    tradera = _las("skills/ny-annons/referens/tradera.md")
+    assert "BankID" in tradera and "stanna" in tradera.lower()
+
+
+def test_tradera_betalningsrad_i_tradera():
+    assert BETALNINGSRAD in _las("skills/ny-annons/referens/tradera.md")
+
+
+def test_blocket_har_frakt():
+    assert "frakt.md" in _las("skills/ny-annons/referens/blocket.md")

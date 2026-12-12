@@ -134,12 +134,23 @@ en gång per vara. Väljer användaren frakt:
    stoppet (Blocket), läs sajtens prissida och skriv "<pris> enligt Blockets prissida <datum>".
 5. "Bara hämtning" finns alltid. Spara valet i `frakt` och `fraktsatt`.
 
-## Steg 6: Fyll i annonsen på Blocket
+## Steg 6: Fyll i annonsen
 
-Se [referens/blocket.md](referens/blocket.md).
+En sajt i taget: **Blocket först, sedan Tradera**. Samma bilder, rubrik, text, skick och pris;
+på Tradera läggs betalningsraden till sist.
+
+- Blocket: se [referens/blocket.md](referens/blocket.md). Stannar på **Förhandsvisa**.
+- Tradera: se [referens/tradera.md](referens/tradera.md). Stannar i **Förhandsgranska**, eller
+  tidigare om Tradera kräver BankID, betaluppgifter eller en avgift.
+
+Avviker formuläret från referensfilerna, till exempel med en ny storlek, säg det kort och följ
+det som syns på sidan. Gå vidare till nästa sajt först när den första ligger på sitt stopp.
 
 ## Steg 7: Efteråt
 
-Spara `annons.md` i annonsmappen enligt mallen i [referens/text.md](referens/text.md). Säg att
-annonsen ligger på Förhandsvisa och vad som återstår för användaren: granska, Fortsätt,
-BankID, eventuella val och avgifter, och publicera.
+Spara `annons.md` i annonsmappen enligt mallen i [referens/text.md](referens/text.md), med
+format, frakt (storlek och priset formuläret eller prissidan visade) och utkasten per sajt. Säg
+vad som återstår för användaren **per sajt**:
+
+- **Blocket:** granska, Fortsätt, BankID, frakt om den valts, eventuella avgifter, publicera.
+- **Tradera:** granska och Publicera (auktionen startar först då).

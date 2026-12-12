@@ -36,8 +36,13 @@ betala eller tillval.
 5. **Rubrik, beskrivning och pris:** klicka i fältet och skriv. Kontrollera texten efteråt.
 6. **Postnummer:** från inställningarna. Blocket fyller i orten själv; kontrollera att den
    stämmer. Frågar sidan efter adress, använd adressen från inställningarna.
-7. Fält du inte har svar på: fråga användaren.
-8. Klicka **Förhandsvisa**. Kontrollera att bilder, rubrik, pris, skick, beskrivning och ort
+7. **Frakt:** formuläret hade inget fraktfält före Förhandsvisa (provat 2026-12-12). Finns ett
+   fraktfält nu, fyll i storleken enligt [frakt.md](frakt.md) och läs av priset. Finns det inte:
+   läs priset för vald storlek på Blockets prissida (länk i frakt.md) och skriv det i
+   fraktabellen som "<pris> enligt Blockets prissida <datum>". Vid stoppet säger du vilken
+   storlek användaren ska välja när frakten läggs till efter Fortsätt.
+8. Fält du inte har svar på: fråga användaren.
+9. Klicka **Förhandsvisa**. Kontrollera att bilder, rubrik, pris, skick, beskrivning och ort
    ser rätt ut. Rätta via **Ändra annonsen** om något är fel.
 
 ## När du stannar
@@ -49,6 +54,9 @@ Säg ungefär:
 > **BankID**. Efter det kan Blocket visa en avgift för annonsen eller erbjuda tillval som
 > kostar pengar. Jag har inte sett de stegen, så läs vad det kostar innan du godkänner något.
 > Tillvalen behövs inte. Sedan publicerar du.
+
+Har användaren valt frakt, lägg till vilken storlek hen ska välja när Blocket frågar om frakt
+(till exempel "Välj Medium – 69 kr enligt Blockets prissida 2026-12-12").
 
 ## Bra att veta (provat 2026-12-12)
 
