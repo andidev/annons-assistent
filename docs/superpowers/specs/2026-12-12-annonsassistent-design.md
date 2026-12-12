@@ -130,8 +130,14 @@ Han bekräftar innan Claude går vidare.
 - Claude läser sidan som den ser ut just då och fyller i kategori, rubrik, beskrivning, pris,
   skick och övriga fält, och laddar upp de valda bilderna i vald ordning.
 - Fält Claude inte vet (t.ex. frakt för just den här varan) frågar den om.
-- Claude stannar på Blockets granska-och-bekräfta-steg (eller, om det inte finns, precis före
-  knappen som publicerar), ber honom granska och säger att han själv publicerar.
+- Postnummer (och adress där sajten frågar) tas från användarens sparade inställningar.
+- Claude stannar på Blockets **Förhandsvisa** (provat 2026-12-12: kräver inte BankID och visar
+  hela annonsen), ber honom granska och säger att resten är hans: Fortsätt, BankID, eventuella
+  paket/avgifter och publicering. Ber han Claude fortsätta efter BankID gäller samma regler:
+  aldrig publicera eller betala, och säg vad det kostar om en avgift syns.
+- Rullgardinslistor väljs med klick och piltangenter, och valt värde kontrolleras alltid
+  efteråt (att skriva början av ett alternativ med å/ä/ö valde fel vid provningen).
+- Cookie-rutor och BankID svarar användaren på själv.
 
 ### 7. Efteråt
 Annonsens text, pris, bilder och jämförelselänkar sparas i annonsmappen, så att samma annons kan
@@ -140,8 +146,8 @@ läggas upp på Tradera senare (*"lägg samma på Tradera"*) utan att göra om a
 ## Regler
 
 - Svenska i allt mot användaren.
-- Aldrig publicera, betala, eller välja betalda tillval. Kostar annonsen pengar: fyll i allt,
-  stanna på granska-/betalningssteget och säg vad det kostar.
+- Aldrig publicera, betala, eller välja betalda tillval. Stanna på Förhandsvisa; syns en
+  avgift, säg vad det kostar.
 - Hämtning på plats är alltid tillåten. Frakt frågas per vara (vissa saker vill han inte skicka).
 - **Tradera:** beskrivningen avslutas med att betalning sker via Traderas betalning även vid
   hämtning, och att varan ska vara betald innan den hämtas.
@@ -204,6 +210,12 @@ den också kan användas för att uppdatera.
 
 En mapp per annons, t.ex. `~/Annonser/2026-12-12 Bosch borrmaskin/` med `original/`,
 `fixade/` och `annons.md` (text, pris, plattform, länkar, jämförelser).
+
+**Användarens inställningar** (Anders krav 2026-12-12): postnummer och adress frågas första
+gången och sparas i `~/Annonser/installningar.json` (`{"postnummer": "…", "adress": "…"}`).
+De används sedan alltid utan att frågas igen; Claude nämner kort vilka som används ("Jag
+använder 12359 Farsta som vanligt") så att det går att ändra. Det är per användare: pappan och
+Anders har var sin fil på sina datorer.
 
 ## Lämnas till byggaren
 

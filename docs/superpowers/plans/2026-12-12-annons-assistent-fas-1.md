@@ -16,7 +16,8 @@
 - Fungerar fullt ut på Windows och macOS.
 - Bilder kan komma som HEIC, JPEG eller PNG, från både iPhone och Android.
 - Bildförbättring rör aldrig varans pixlar: bara geometri, globalt ljus/kontrast/värme och bakgrund runt objektet. Varans pixlar kommer från originalfotot.
-- Claude publicerar aldrig, betalar aldrig och väljer aldrig betalda tillval. Kostar annonsen pengar: fyll i allt, stanna på granska-/betalningssteget och säg vad det kostar.
+- Claude publicerar aldrig, betalar aldrig och väljer aldrig betalda tillval. Claude stannar på Blockets Förhandsvisa; Fortsätt, BankID, paket/avgifter och publicering gör användaren. Syns en avgift: säg vad det kostar.
+- Postnummer och adress sparas en gång i `~/Annonser/installningar.json` och återanvänds alltid (se spec, Filer).
 - Hämtning på plats är alltid tillåten. Frakt frågas per vara.
 - Prisjämförelser märks alltid som *begärt pris*, *slutpris* eller *nypris*.
 - Sajterna läses live; inga fasta skript för var fälten ligger.
