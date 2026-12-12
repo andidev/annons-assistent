@@ -42,6 +42,24 @@ def test_varans_pixlar_ar_oforandrade(tmp_path):
                     assert a.getpixel((x, y)) == b.getpixel((x, y)), (stil, x, y)
 
 
+def mjuk_segmenterare(im):
+    # Som rembg: varans insida är osäker (200), inte helt 255.
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rectangle((RUTA[0], RUTA[1], RUTA[2] - 1, RUTA[3] - 1), fill=200)
+    return mask
+
+
+def test_varans_pixlar_oforandrade_med_mjuk_mask(tmp_path):
+    src = brusbild(tmp_path)
+    for stil in ("suddig", "vit"):
+        ut = byt_bakgrund(src, tmp_path / f"mjuk-{stil}.png", stil, mjuk_segmenterare)
+        with Image.open(src) as a, Image.open(ut) as b:
+            a, b = a.convert("RGB"), b.convert("RGB")
+            for x in range(RUTA[0] + 4, RUTA[2] - 4, 7):
+                for y in range(RUTA[1] + 4, RUTA[3] - 4, 7):
+                    assert a.getpixel((x, y)) == b.getpixel((x, y)), (stil, x, y)
+
+
 def test_vit_bakgrund_ar_vit(tmp_path):
     src = brusbild(tmp_path)
     with Image.open(byt_bakgrund(src, tmp_path / "ut.png", "vit", rektangel_segmenterare)) as ut:

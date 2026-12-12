@@ -39,6 +39,12 @@ uv run --project "<pluginens rot>/bildfix" bildfix <kommando>
 Lyckas ett kommando skriver det utfilens sökväg. Misslyckas det skriver det ett svenskt fel.
 Säg det till användaren med egna ord och fortsätt om det går.
 
+- **Hittas inte `uv`** (vanligt på Windows direkt efter installationen): använd hela sökvägen,
+  `"$USERPROFILE/.local/bin/uv.exe"` i Bash på Windows, `$env:USERPROFILE\.local\bin\uv.exe` i
+  PowerShell, `~/.local/bin/uv` på macOS.
+- **Kör helst kommandona i Bash** och bygg sökvägar själv i stället för att återanvända utskrivna
+  sökvägar. PowerShell kan förvanska å, ä och ö i utskriften.
+
 ## Steg 0: Förbered
 
 1. Kontrollera att verktyget `request_photo` (SnapToCursor) och Claude i Chrome finns. Saknas
@@ -51,7 +57,10 @@ Säg det till användaren med egna ord och fortsätt om det går.
    postnummer och adress (adressen används där en sajt frågar efter den) och spara
    `{"postnummer": "12345", "adress": "Gatan 1, 123 45 Orten"}`. Finns den: använd den utan att
    fråga, men nämn den kort ("Jag använder 12345 Orten som vanligt").
-4. Om användaren redan sagt vad hen säljer, använd det. Annars börjar du med bilderna.
+4. **Skapa annonsmappen nu:** `~/Annonser/<ÅÅÅÅ-MM-DD> <vara>/` om användaren redan sagt vad
+   hen säljer, annars `~/Annonser/<ÅÅÅÅ-MM-DD> ny annons/` (lägg till ` 2`, ` 3` om namnet
+   finns). Allt för den här annonsen hamnar där. Lägg aldrig filer direkt i `~/Annonser`.
+5. Om användaren redan sagt vad hen säljer, använd det. Annars börjar du med bilderna.
 
 ## Steg 1: Bilder
 
@@ -62,9 +71,9 @@ förbered dem.
 
 Utgå från bilderna och det användaren sagt. Ta fram typ, märke, modell och vid behov årsmodell
 eller storlek. Läs gärna av typskyltar och etiketter. Är du osäker, fråga. Saknar varan märke
-(no-name) är det okej, men låt användaren bekräfta. Skapa sedan undermappen
-`~/Annonser/<ÅÅÅÅ-MM-DD> <vara>/` (till exempel `2026-12-12 Husqvarna gräsklippare`) och flytta
-dit det som hör till annonsen.
+(no-name) är det okej, men låt användaren bekräfta. Heter annonsmappen fortfarande
+`… ny annons`, döp om den till `<ÅÅÅÅ-MM-DD> <vara>` (till exempel `2026-12-12 Husqvarna
+gräsklippare`).
 
 ## Steg 3: Bildfix
 

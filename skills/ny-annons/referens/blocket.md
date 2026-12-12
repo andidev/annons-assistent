@@ -32,8 +32,9 @@ Säg ungefär:
 
 > Annonsen är ifylld och ligger på förhandsvisningen i Chrome. Titta igenom den. När du är
 > nöjd klickar du **Ändra annonsen** → **Fortsätt**. Blocket ber dig verifiera dig med
-> **BankID**, och efter det kan Blocket erbjuda tillval som kostar pengar. Dem behöver du inte.
-> Sedan publicerar du.
+> **BankID**. Efter det kan Blocket visa en avgift för annonsen eller erbjuda tillval som
+> kostar pengar. Jag har inte sett de stegen, så läs vad det kostar innan du godkänner något.
+> Tillvalen behövs inte. Sedan publicerar du.
 
 ## Bra att veta (provat 2026-12-12)
 

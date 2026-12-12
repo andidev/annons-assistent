@@ -32,8 +32,10 @@ Kör `uv --version`.
   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
   - macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
-  Efter installationen finns uv kanske inte på PATH i samma terminal. Använd då hela sökvägen:
-  `%USERPROFILE%\.local\bin\uv.exe` på Windows, `~/.local/bin/uv` på macOS.
+  Efter installationen finns uv kanske inte på PATH. Använd då hela sökvägen:
+  `"$USERPROFILE/.local/bin/uv.exe"` i Bash på Windows, `$env:USERPROFILE\.local\bin\uv.exe` i
+  PowerShell, `~/.local/bin/uv` på macOS. Säg till användaren att **starta om Claude-appen** när
+  installationen är klar (steg 7), så att uv hittas i kommande sessioner.
 
 ## 2. Bildverktygen och bakgrundsmodellen
 
@@ -86,7 +88,8 @@ att kunna ladda upp bilderna till Blocket.
 
 ## 7. Klart
 
-Sammanfatta kort vad som är klart och vad (om något) som återstår. Säg hur man börjar:
+Sammanfatta kort vad som är klart och vad (om något) som återstår. Installerades uv i steg 1,
+be användaren starta om Claude-appen en gång. Säg hur man börjar:
 
 > När du vill sälja något: starta en ny session i Code-fliken och välj mappen **Annonser** som
 > mapp. Säg sedan **"Jag vill lägga upp en ny annons"**.

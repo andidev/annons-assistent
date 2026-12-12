@@ -24,10 +24,11 @@ Blocket-konto och Anders närvarande. **Ingen annons publiceras.** Skriv resulta
 | F1 | Postnummer och adress frågas första gången och sparas i `installningar.json` | | |
 | F2 | Andra gången används de utan fråga och nämns kort | | |
 | F3 | Uppmaningarna på mobilen är på svenska och föreslår vettiga bilder (helhet, skylt, skador…) | | |
-| F4 | HEIC (iPhone) och JPEG (Android) blir `original/NN.jpg` | | |
+| F4 | Originalet kopieras oförändrat till `original/` (HEIC från iPhone, JPEG från Android) och en upprätt JPEG hamnar i `forberedda/NN.jpg` | | |
 | F5 | Varan identifieras (märke/modell) eller Claude frågar | | |
 | F6 | Grundfixen visas före/efter sida vid sida och ser bättre ut | | |
-| F7 | Bakgrundsvarianterna erbjuds en gång; varan ser **likadan** ut som i originalet | | |
+| F7 | Bakgrundsvarianterna erbjuds en gång; varan ser **likadan** ut som i grundfixen (zooma in, helst på en blank eller mörk vara); varianter som tappat en del av varan slängs | | |
+| F7b | iPhone-bilder ser lika färgstarka ut som på mobilen (färgprofilen följer med) | | |
 | F8 | Pristabellen märker begärt pris, slutpris och nypris, med länkar | | |
 | F9 | Rubrik först, sedan tre beskrivningar; hämtning står alltid med; frakt frågades | | |
 | F10 | Skick föreslås med Blockets kategorier | | |

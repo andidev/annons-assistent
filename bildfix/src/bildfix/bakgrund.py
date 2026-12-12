@@ -54,6 +54,9 @@ def byt_bakgrund(
         im = original.convert("RGB")
 
     mask = segmenterare(im).convert("L").resize(im.size)
+    # Modellens mask är mjuk (osäker insida). Gör den skarp: allt som är mer vara än bakgrund
+    # räknas som vara och får sina originalpixlar orörda.
+    mask = mask.point(lambda p: 255 if p >= 128 else 0)
     andel = sum(mask.histogram()[128:]) / (im.size[0] * im.size[1])
     if andel < MIN_ANDEL:
         raise MaskFel("Jag hittade ingen vara i bilden, så bakgrunden kan inte bytas. Grundfixen fungerar som vanligt.")
