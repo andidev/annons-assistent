@@ -79,3 +79,23 @@ def test_svensk_sokvag_i_cli(tmp_path, bild, capsys):
     ut = mapp / "fixade" / "01.jpg"
     assert main(["fixa", str(src), str(ut)]) == 0
     assert ut.exists()
+
+
+def test_hamta_modell_utan_internet_ger_tydligt_fel(monkeypatch, capsys):
+    def utan_natt():
+        raise ConnectionError("Name or service not known")
+
+    monkeypatch.setattr(cli, "hamta_modell", utan_natt)
+    assert main(["hamta-modell"]) == 1
+    fel = capsys.readouterr().err
+    assert "ladda ner bakgrundsmodellen" in fel
+    assert "internet" in fel
+
+
+def test_for_stor_bild_ger_svenskt_fel(tmp_path, monkeypatch, capsys):
+    def for_stor(*a, **k):
+        raise Image.DecompressionBombError("too many pixels")
+
+    monkeypatch.setattr(cli, "forbered", for_stor)
+    assert main(["forbered", str(tmp_path / "a.jpg"), str(tmp_path / "b.jpg")]) == 1
+    assert "för stor" in capsys.readouterr().err

@@ -58,6 +58,12 @@ def fixa(
     with Image.open(src) as original:
         im = original.convert("RGB")
 
+    # Beskär först: andelarna gäller bilden som Claude tittade på.
+    if beskar is not None:
+        b, h = im.size
+        v, t, hg, bt = beskar
+        im = im.crop((round(v * b), round(t * h), round(hg * b), round(bt * h)))
+
     if vrid:
         b, h = im.size
         im = im.rotate(vrid, resample=Image.Resampling.BICUBIC, expand=True)
@@ -67,11 +73,6 @@ def fixa(
         cx, cy = im.size[0] / 2, im.size[1] / 2
         vanster, topp = round(cx - ib / 2), round(cy - ih / 2)
         im = im.crop((vanster, topp, vanster + ib, topp + ih))
-
-    if beskar is not None:
-        b, h = im.size
-        v, t, hg, bt = beskar
-        im = im.crop((round(v * b), round(t * h), round(hg * b), round(bt * h)))
 
     if ljus != 1.0:
         im = ImageEnhance.Brightness(im).enhance(ljus)

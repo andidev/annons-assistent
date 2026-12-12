@@ -8,6 +8,9 @@ from PIL import Image, ImageCms, ImageOps
 
 pillow_heif.register_heif_opener()
 
+# Pillows standardgräns (~179 MP) stoppar bilder från 200 MP-kameror. Filerna är användarens egna.
+Image.MAX_IMAGE_PIXELS = 300_000_000
+
 JPEG_KVALITET = 90
 SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB"))
 

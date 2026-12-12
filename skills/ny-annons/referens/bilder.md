@@ -44,7 +44,8 @@ bildfix fixa "<annonsmapp>/forberedda/01.jpg" "<annonsmapp>/fixade/01.jpg" --vri
 
 - `--vrid`: grader **moturs**. Räta upp så att lodräta och vågräta linjer blir raka (golv,
   bordskant, varans kanter). Högst ±45. Vridningen beskär själv bort hörnen.
-- `--beskar`: vänster,topp,höger,botten som andelar 0–1 av bilden **efter** vridningen. Ta bort
+- `--beskar`: vänster,topp,höger,botten som andelar 0–1 av bilden du tittade på (`forberedda`). Vridningen tar
+  sedan bort lite till i kanterna, så beskär inte tätt inpå varan. Ta bort
   onödig omgivning men låt varan få lite luft.
 - `--ljus` och `--kontrast`: 1.0 är oförändrat. Var försiktig, ungefär 0.8–1.4.
 - `--varme`: -1 till 1. Positivt betyder varmare (mot gult inomhusljus). Rätta bara tydliga

@@ -53,3 +53,9 @@ def test_svensk_sokvag_med_mellanslag(tmp_path, bild):
     ut = forbered(src, annons / "original" / "01.jpg")
     assert ut.exists()
     assert ut == annons / "original" / "01.jpg"
+
+
+def test_tal_bilder_fran_200_mp_kameror():
+    import bildfix.forbered  # noqa: F401  (sätter gränsen)
+    # Samsungs 200 MP-bilder är 16320 × 12240 ≈ 200 miljoner pixlar.
+    assert Image.MAX_IMAGE_PIXELS is None or Image.MAX_IMAGE_PIXELS >= 16320 * 12240

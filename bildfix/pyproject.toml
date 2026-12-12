@@ -5,7 +5,7 @@ description = "Bildbehandling för Annons-assistent: förbered, fixa, bakgrund o
 requires-python = ">=3.11,<3.14"
 license = "Apache-2.0"
 dependencies = [
-    "pillow>=10",
+    "pillow>=10.1",  # ImageFont.load_default(size=)
     "pillow-heif>=0.16",
     "rembg>=2.0.60",
     "onnxruntime",

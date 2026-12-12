@@ -4,11 +4,17 @@ import json
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 from bildfix.bakgrund import MaskFel, byt_bakgrund, hamta_modell, rembg_segmenterare
 from bildfix.fixa import fixa
 from bildfix.forbered import forbered
 from bildfix.jamfor import jamfor
 from bildfix.kontroll import kontroll
+
+
+class NedladdningsFel(Exception):
+    pass
 
 
 def _beskar(text: str) -> tuple[float, float, float, float]:
@@ -65,7 +71,13 @@ def _kor(a: argparse.Namespace) -> Path | None:
     if a.kommando == "jamfor":
         return jamfor(a.bilder, a.dst, [e.strip() for e in a.etiketter.split(",")])
     if a.kommando == "hamta-modell":
-        hamta_modell()
+        try:
+            hamta_modell()
+        except Exception as fel:
+            raise NedladdningsFel(
+                "Kunde inte ladda ner bakgrundsmodellen. Kontrollera att datorn har internet "
+                f"och försök igen. ({fel})"
+            ) from fel
         print("Bakgrundsmodellen finns nu på datorn.")
         return None
     print(json.dumps(kontroll(), ensure_ascii=False))
@@ -79,8 +91,11 @@ def main(argv: list[str] | None = None) -> int:
     a = _parser().parse_args(argv)
     try:
         ut = _kor(a)
-    except (FileNotFoundError, ValueError, MaskFel) as fel:
+    except (FileNotFoundError, ValueError, MaskFel, NedladdningsFel) as fel:
         print(str(fel), file=sys.stderr)
+        return 1
+    except Image.DecompressionBombError:
+        print("Bilden är för stor (över 300 miljoner pixlar). Ta bilden med lägre upplösning.", file=sys.stderr)
         return 1
     except OSError as fel:
         print(f"Kunde inte läsa eller skriva bilden: {fel}", file=sys.stderr)

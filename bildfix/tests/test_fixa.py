@@ -72,3 +72,14 @@ def test_ogiltiga_varden_ger_fel(tmp_path, bild, varden):
     src = bild(tmp_path)
     with pytest.raises(ValueError):
         fixa(src, tmp_path / "ut.jpg", **varden)
+
+
+def test_beskarning_galler_bilden_claude_sag(tmp_path):
+    # Vänstra 60 % röd, resten blå. Beskärning från 0.6 ska bara ge blått, även med vridning.
+    src = tmp_path / "delad.png"
+    im = Image.new("RGB", (1000, 800), (0, 0, 255))
+    im.paste((255, 0, 0), (0, 0, 600, 800))
+    im.save(src)
+    with Image.open(fixa(src, tmp_path / "ut.png", vrid=10, beskar=(0.6, 0, 1, 1))) as ut:
+        roda = sum(n for n, (r, g, b) in ut.convert("RGB").getcolors(1 << 24) if r > 128 and b < 128)
+        assert roda / (ut.size[0] * ut.size[1]) < 0.01
