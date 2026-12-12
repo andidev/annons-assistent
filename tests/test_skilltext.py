@@ -90,3 +90,18 @@ def test_tradera_betalningsrad_i_tradera():
 
 def test_blocket_har_frakt():
     assert "frakt.md" in _las("skills/ny-annons/referens/blocket.md")
+
+
+def test_tidigare_annons_bara_pa_begaran():
+    text = _las("skills/ny-annons/SKILL.md")
+    assert "bara när användaren ber om det" in text
+    assert "utan förval" in text
+
+
+def test_gammal_mall_lases():
+    assert "äldre mall" in _las("skills/ny-annons/SKILL.md")
+
+
+def test_beskrivning_namner_tradera():
+    huvud = _las("skills/ny-annons/SKILL.md").split("---", 2)[1]
+    assert "Tradera" in huvud and "lägg samma" in huvud

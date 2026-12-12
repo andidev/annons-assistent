@@ -1,6 +1,6 @@
 ---
 name: ny-annons
-description: Hjälper användaren lägga upp en ny begagnatannons på Blocket, steg för steg på svenska - bilder via mobilen, bildfix, vad varan är, pris, text och ifyllt formulär som stannar på förhandsvisningen. Använd när användaren vill lägga upp en annons, sälja något, eller säger "ny annons".
+description: Hjälper användaren lägga upp en ny begagnatannons på Blocket, Tradera eller båda, steg för steg på svenska - bilder via mobilen, bildfix, vad varan är, pris, frakt, text och ifyllt formulär som stannar före publicering. Kan också lägga en tidigare annons på en annan sajt. Använd när användaren vill lägga upp en annons, sälja något, säger "ny annons", eller ber dig lägga samma på Tradera eller Blocket ("lägg samma på Tradera", "lägg skrivaren på Blocket också").
 ---
 
 # Ny annons
@@ -154,3 +154,29 @@ vad som återstår för användaren **per sajt**:
 
 - **Blocket:** granska, Fortsätt, BankID, frakt om den valts, eventuella avgifter, publicera.
 - **Tradera:** granska och Publicera (auktionen startar först då).
+
+## Lägg en tidigare annons på en annan sajt
+
+Görs **bara när användaren ber om det**, till exempel "lägg skrivaren på Tradera också" eller
+"lägg samma på Tradera". Föreslå det aldrig själv. En tidigare annons är aldrig ett förval –
+principen om tidigare val gäller inte här. Fungerar åt båda hållen (Blocket → Tradera och
+Tradera → Blocket). Gör Steg 0 först (inställningar och mappen Annonser), men skapa ingen ny
+annonsmapp.
+
+1. **Vilken annons:** välj inte själv. Har användaren pekat ut en annons entydigt (till exempel
+   "skrivaren" och det finns bara en sådan mapp), bekräfta den med namn. Annars visa
+   annonsmapparna i `<Annonser>`, nyast först och utan förval, och be användaren välja.
+2. **Läs in den:** `annons.md` (rubrik, beskrivning, pris, skick, kategori, frakt, paket, bilder)
+   och bilderna i `fixade/` i den ordning som står. Saknas bilderna, säg det och be om nya.
+3. **Fyll luckorna:** annonser med den äldre mallen (från första versionen: `Plattform`,
+   `Kategori` och `Frakt` men inga sajtfält eller paketmått) läses så gott det går. Fråga bara
+   efter det som behövs för den nya sajten: format (auktion eller fast pris, från
+   inställningarna), frakt och paketets mått och vikt. Översätt kategori och skick till den nya
+   sajtens alternativ.
+4. **Priset:** visa det tidigare priset. Är annonsen äldre än ungefär två veckor, erbjud en snabb
+   ny prisjämförelse ("Vill du att jag kollar priserna igen?").
+5. **Text:** samma beskrivning. Till Tradera läggs betalningsraden till sist; till Blocket tas den
+   bort.
+6. **Fyll i** den nya sajten enligt Steg 6 och stanna före publicering.
+7. **Uppdatera `annons.md`:** lägg till raden för den nya sajten (`- Blocket:` eller `- Tradera:`
+   med format, utkast och datum) och de fält som tillkom. Den tidigare sajtens uppgifter står kvar.
