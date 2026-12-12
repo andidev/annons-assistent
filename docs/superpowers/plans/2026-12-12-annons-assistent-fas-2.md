@@ -57,7 +57,7 @@ uv run --project bildfix pytest tests bildfix/tests -m "not modell" -q
 
 ---
 
-### Uppgift 1: Prova Traderas formulär och Blockets frakt (spik, manuell)
+### Task 1: Prova Traderas formulär och Blockets frakt (spik, manuell)
 
 Kräver Anders, inloggad på Tradera och Blocket i Claude i Chrome. Ingenting publiceras.
 
@@ -82,7 +82,7 @@ git add docs/provning/2026-12-12-tradera-formular.md
 git commit -m "Spik: Traderas formulär och Blockets frakt"
 ```
 
-### Uppgift 2: Referensfilen `frakt.md`
+### Task 2: Referensfilen `frakt.md`
 
 **Files:**
 - Create: `skills/ny-annons/referens/frakt.md`
@@ -120,7 +120,7 @@ def test_for_stor_for_frakt():
 - [ ] **Steg 4:** Kör testerna. Förväntat: PASS.
 - [ ] **Steg 5:** Commit: `git add tests/test_skilltext.py skills/ny-annons/referens/frakt.md && git commit -m "Referensfil för frakt: regler, källor, inga priser"`
 
-### Uppgift 3: Sparade val och plattformsval (steg 0)
+### Task 3: Sparade val och plattformsval (steg 0)
 
 **Files:**
 - Modify: `skills/ny-annons/SKILL.md` (Regler, Steg 0)
@@ -158,7 +158,7 @@ def test_saknade_falt_fragas_ensamma():
 - [ ] **Steg 4:** Kör hela sviten. Förväntat: PASS.
 - [ ] **Steg 5:** Commit: `git commit -am "ny-annons: sparade val och val av sajt"`
 
-### Uppgift 4: Pris, text och frakt i flödet (steg 2, 4, 5, 5b)
+### Task 4: Pris, text och frakt i flödet (steg 2, 4, 5, 5b)
 
 **Files:**
 - Modify: `skills/ny-annons/referens/pris.md`, `skills/ny-annons/referens/text.md`, `skills/ny-annons/SKILL.md`
@@ -203,7 +203,7 @@ def test_frakt_steg_lankar_och_formularpris():
 - [ ] **Steg 4:** Kör hela sviten. Förväntat: PASS.
 - [ ] **Steg 5:** Commit: `git commit -am "ny-annons: auktion och fast pris, Tradera-raden, frakt, ny annonsmall"`
 
-### Uppgift 5: Fyll i Tradera och Blocket-frakt (steg 6)
+### Task 5: Fyll i Tradera och Blocket-frakt (steg 6)
 
 **Files:**
 - Create: `skills/ny-annons/referens/tradera.md`
@@ -238,7 +238,7 @@ def test_blocket_har_frakt():
 - [ ] **Steg 4:** Kör hela sviten. Förväntat: PASS.
 - [ ] **Steg 5:** Commit: `git add skills tests && git commit -m "ny-annons: fyll i Tradera, frakt på Blocket"`
 
-### Uppgift 6: Lägg en tidigare annons på en annan sajt
+### Task 6: Lägg en tidigare annons på en annan sajt
 
 **Files:**
 - Modify: `skills/ny-annons/SKILL.md` (nytt avsnitt, frontmatter)
@@ -268,7 +268,7 @@ def test_beskrivning_namner_tradera():
 - [ ] **Steg 4:** Kör hela sviten. Förväntat: PASS.
 - [ ] **Steg 5:** Commit: `git commit -am "ny-annons: lägg en tidigare annons på en annan sajt"`
 
-### Uppgift 7: README, checklista och version
+### Task 7: README, checklista och version
 
 **Files:**
 - Modify: `README.md`, `docs/manuell-checklista.md`, `.claude-plugin/plugin.json`
@@ -287,7 +287,7 @@ def test_version_fas_2():
 - [ ] **Steg 4:** Kör hela sviten. Förväntat: PASS.
 - [ ] **Steg 5:** Commit: `git commit -am "Version 0.3.0: README och checklista för fas 2"`
 
-### Uppgift 8: Slutprovning (manuell)
+### Task 8: Slutprovning (manuell)
 
 Kräver Anders och mobilen. Ingenting publiceras.
 
