@@ -21,13 +21,30 @@ publicerar själv.
 
 ```text
 Installera Annons-assistent från https://github.com/andidev/annons-assistent åt mig.
-Följ installationsinstruktionerna i repots README och designdokument. Prata svenska med mig.
+Följ "Installationsinstruktioner för Claude" i repots README. Prata svenska med mig.
 Gör allt du kan själv och guida mig steg för steg genom det jag måste göra själv:
 SnapToCursor och mobilen, Claude i Chrome och inloggning på Blocket.
 Avsluta med att be om en provbild från mobilen så att vi vet att allt fungerar.
 ```
 
 Samma prompt fungerar för att uppdatera.
+
+## Installationsinstruktioner för Claude
+
+Till Claude, när någon klistrat in prompten ovan. Prata svenska och förklara enkelt.
+
+1. **Installera pluginen.** Det här repot är både plugin och marketplace. Kör eller be
+   användaren skriva in, ett kommando i taget, i Code-fliken:
+   ```text
+   /plugin marketplace add andidev/annons-assistent
+   /plugin install annons-assistent@annons-assistent
+   ```
+   Är den redan installerad: uppdatera i stället med
+   `/plugin marketplace update annons-assistent`. Be användaren starta om Claude-appen
+   om pluginens skills inte syns efteråt.
+2. **Kör skillen `annons-assistent:installera`.** Den installerar bildverktygen och
+   bakgrundsmodellen och kontrollerar SnapToCursor, Claude i Chrome och mobilen. Den avslutar
+   med en provbild.
 
 ## Använda
 
