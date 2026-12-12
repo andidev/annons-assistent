@@ -105,3 +105,36 @@ def test_gammal_mall_lases():
 def test_beskrivning_namner_tradera():
     huvud = _las("skills/ny-annons/SKILL.md").split("---", 2)[1]
     assert "Tradera" in huvud and "lägg samma" in huvud
+
+
+def _avsnitt(text: str, rubrik: str) -> str:
+    return text.split(rubrik, 1)[1].split("\n## ", 1)[0]
+
+
+def test_frakt_som_inte_ryms_tar_bort_skickas_ur_texten():
+    steg = _avsnitt(_las("skills/ny-annons/SKILL.md"), "## Steg 5b: Frakt")
+    assert "Kan även skickas." in steg and "ta bort" in steg
+
+
+def test_sajtraderna_har_eget_pris():
+    mall = _las("skills/ny-annons/referens/text.md").split("## Mall för annons.md", 1)[1]
+    for sajt in ("- Blocket:", "- Tradera:"):
+        rad = mall.split(sajt, 1)[1].split("\n", 1)[0]
+        assert "pris" in rad, sajt
+    omlagg = _avsnitt(_las("skills/ny-annons/SKILL.md"), "## Lägg en tidigare annons")
+    assert "Ändra inte `Pris`" in omlagg
+
+
+def test_omlaggning_till_tradera_far_bada_sajter_regeln():
+    omlagg = _avsnitt(_las("skills/ny-annons/SKILL.md"), "## Lägg en tidigare annons")
+    assert "ligger ute" in omlagg and "På båda sajterna" in omlagg
+
+
+def test_reglerna_galler_bada_sajterna():
+    regler = _avsnitt(_las("skills/ny-annons/SKILL.md"), "## Regler")
+    assert "Förhandsgranska" in regler and "auktion" in regler and "villkor" in regler
+
+
+def test_omlaggning_gor_bara_steg_0_1_till_3():
+    omlagg = _avsnitt(_las("skills/ny-annons/SKILL.md"), "## Lägg en tidigare annons")
+    assert "punkt 1–3" in omlagg and "Spara inte `plattform`" in omlagg

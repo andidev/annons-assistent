@@ -60,8 +60,8 @@ annonsen går att läsa in igen. Utelämna fält som inte är kända:
 - Frakt: <bara hämtning | fraktsätt, storlek>
 - Paket: <L×B×H cm, vikt kg>
 - Bilder (i ordning): fixade/01-suddig.jpg, fixade/02.jpg, …
-- Blocket: <utkast, ifyllt ÅÅÅÅ-MM-DD | länk>
-- Tradera: <auktion | fast pris>, <utkast, ifyllt ÅÅÅÅ-MM-DD | länk>
+- Blocket: <pris> kr, <frakt om den skiljer sig>, <utkast, ifyllt ÅÅÅÅ-MM-DD | länk>
+- Tradera: <auktion, utropspris <pris> kr, <dagar> dagar | fast pris <pris> kr>, <frakt om den skiljer sig>, <utkast, ifyllt ÅÅÅÅ-MM-DD | länk>
 
 ## Beskrivning
 

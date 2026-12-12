@@ -11,9 +11,11 @@ programmerare. Målet är att det ska gå **snabbare och lättare än att göra 
 ## Regler (gäller hela tiden)
 
 - **Prata svenska** med användaren: frågor, förslag, uppmaningar på mobilen, annonstext.
-- **Publicera aldrig, betala aldrig, välj aldrig betalda tillval.** Du stannar på Blockets
-  **Förhandsvisa**. Fortsätt, BankID, paket och avgifter och publicering gör användaren själv.
-  Syns en avgift, säg vad den kostar.
+- **Publicera aldrig, starta aldrig en auktion, betala aldrig, välj aldrig betalda tillval och
+  godkänn aldrig villkor åt användaren.** Du stannar på Blockets **Förhandsvisa** och Traderas
+  **Förhandsgranska** (eller tidigare om BankID, betalning eller en avgift dyker upp). Fortsätt,
+  BankID, villkor, avgifter och publicering gör användaren själv. Syns en avgift, säg vad den
+  kostar.
 - **Rör aldrig varans pixlar.** Bara uppräktning, beskärning, globalt ljus, kontrast och värme,
   och bakgrund runt varan. Ingen retuschering av skador, inga genererade detaljer.
 - **Hämtning på plats är alltid tillåten.** Frakt föreslås enligt steg 5b.
@@ -121,8 +123,10 @@ en gång per vara. Väljer användaren frakt:
 
 1. Uppskatta **paketets** storlek och vikt (varan plus kartong och skydd) från bilderna och
    måtten från steg 2.
-2. Välj storlek enligt [referens/frakt.md](referens/frakt.md). Ryms varan inte i någon storlek:
-   föreslå bara hämtning och säg varför.
+2. Välj storlek enligt [referens/frakt.md](referens/frakt.md), för varje vald sajt för sig
+   (storlekarna skiljer sig). Ryms varan inte på en sajt: föreslå bara hämtning där och säg
+   varför. Står "Kan även skickas." redan i texten för den sajten, ta bort raden innan annonsen
+   fylls i och säg det.
 3. Visa förslaget för varje vald sajt, med **en länk per rad** till reglerna:
 
    | Sajt | Fraktsätt | Storlek | Pris | Källa |
@@ -160,23 +164,30 @@ vad som återstår för användaren **per sajt**:
 Görs **bara när användaren ber om det**, till exempel "lägg skrivaren på Tradera också" eller
 "lägg samma på Tradera". Föreslå det aldrig själv. En tidigare annons är aldrig ett förval –
 principen om tidigare val gäller inte här. Fungerar åt båda hållen (Blocket → Tradera och
-Tradera → Blocket). Gör Steg 0 först (inställningar och mappen Annonser), men skapa ingen ny
-annonsmapp.
+Tradera → Blocket). Gör bara punkt 1–3 i Steg 0 (verktyg, mappen Annonser, inställningar). Skapa ingen
+ny annonsmapp och be inte om nya bilder. Spara inte `plattform` från en omläggning – den gäller
+nya annonser.
 
 1. **Vilken annons:** välj inte själv. Har användaren pekat ut en annons entydigt (till exempel
    "skrivaren" och det finns bara en sådan mapp), bekräfta den med namn. Annars visa
    annonsmapparna i `<Annonser>`, nyast först och utan förval, och be användaren välja.
 2. **Läs in den:** `annons.md` (rubrik, beskrivning, pris, skick, kategori, frakt, paket, bilder)
    och bilderna i `fixade/` i den ordning som står. Saknas bilderna, säg det och be om nya.
-3. **Fyll luckorna:** annonser med den äldre mallen (från första versionen: `Plattform`,
+3. **Ligger den andra annonsen ute?** Fråga om annonsen fortfarande ligger ute på den
+   första sajten. Gör den det och den nya sajten är Tradera, gäller regeln "På båda sajterna" i
+   [referens/pris.md](referens/pris.md): fast pris, med skälet, och varningen om användaren
+   ändå vill köra auktion.
+4. **Fyll luckorna:** annonser med den äldre mallen (från första versionen: `Plattform`,
    `Kategori` och `Frakt` men inga sajtfält eller paketmått) läses så gott det går. Fråga bara
    efter det som behövs för den nya sajten: format (auktion eller fast pris, från
    inställningarna), frakt och paketets mått och vikt. Översätt kategori och skick till den nya
    sajtens alternativ.
-4. **Priset:** visa det tidigare priset. Är annonsen äldre än ungefär två veckor, erbjud en snabb
-   ny prisjämförelse ("Vill du att jag kollar priserna igen?").
-5. **Text:** samma beskrivning. Till Tradera läggs betalningsraden till sist; till Blocket tas den
+5. **Priset:** visa det tidigare priset. Är annonsen äldre än ungefär två veckor, erbjud en snabb
+   ny prisjämförelse ("Vill du att jag kollar priserna igen?"). Blir det auktion, föreslå
+   startpris och längd enligt auktionsavsnittet i [referens/pris.md](referens/pris.md).
+6. **Text:** samma beskrivning. Till Tradera läggs betalningsraden till sist; till Blocket tas den
    bort.
-6. **Fyll i** den nya sajten enligt Steg 6 och stanna före publicering.
-7. **Uppdatera `annons.md`:** lägg till raden för den nya sajten (`- Blocket:` eller `- Tradera:`
-   med format, utkast och datum) och de fält som tillkom. Den tidigare sajtens uppgifter står kvar.
+7. **Fyll i** den nya sajten enligt Steg 6 och stanna före publicering.
+8. **Uppdatera `annons.md`:** lägg till raden för den nya sajten (`- Blocket:` eller `- Tradera:`
+   med pris, format, frakt, utkast och datum, enligt mallen) och de fält som tillkom.
+   Ändra inte `Pris` överst eller den tidigare sajtens rad – de står kvar.
