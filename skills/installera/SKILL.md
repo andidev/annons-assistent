@@ -78,8 +78,15 @@ eventuell cookie-ruta. Klicka aldrig i cookie-rutor eller inloggning åt använd
 Anropa `request_photo` med uppmaningen **"Provbild: ta en bild på vad som helst"**. När bilden
 kommer: säg vad du ser på den, så att användaren vet att det fungerar.
 
-## 6. Klart
+## 6. Annonsmappen
+
+Skapa mappen `Annonser` i användarens hemkatalog om den inte finns (`~/Annonser`, på Windows
+`C:\Users\<namn>\Annonser`). Där hamnar bilder och annonser, och Claude behöver få läsa den för
+att kunna ladda upp bilderna till Blocket.
+
+## 7. Klart
 
 Sammanfatta kort vad som är klart och vad (om något) som återstår. Säg hur man börjar:
 
-> Säg **"Jag vill lägga upp en ny annons"** när du vill sälja något.
+> När du vill sälja något: starta en ny session i Code-fliken och välj mappen **Annonser** som
+> mapp. Säg sedan **"Jag vill lägga upp en ny annons"**.

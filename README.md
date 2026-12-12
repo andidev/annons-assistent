@@ -48,7 +48,8 @@ Till Claude, när någon klistrat in prompten ovan. Prata svenska och förklara 
 
 ## Använda
 
-Säg till Claude i Code-fliken, till exempel:
+Starta en ny session i Code-fliken och välj mappen **Annonser** i din hemkatalog (installationen
+skapar den). Säg sedan till exempel:
 
 ```text
 Jag vill lägga upp en ny annons.
