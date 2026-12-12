@@ -185,11 +185,14 @@ och länkar till båda utkasten. Claude säger vad som återstår på varje sajt
 
 ## Lägg en tidigare annons på en annan sajt (nytt flöde)
 
-Startar när användaren säger något i stil med "lägg skrivaren på Tradera också" eller "lägg samma
-på Tradera". Fungerar åt båda hållen (Blocket → Tradera och Tradera → Blocket).
+Startar **bara när användaren ber om det**, till exempel "lägg skrivaren på Tradera också" eller
+"lägg samma på Tradera". Claude föreslår aldrig själv att lägga om en tidigare annons, och en
+tidigare annons är aldrig ett förval (principen om tidigare val gäller inte här). Fungerar åt
+båda hållen (Blocket → Tradera och Tradera → Blocket).
 
-1. **Hitta annonsen:** Claude listar annonsmapparna i `<Annonser>` (nyast först) och väljer den
-   som passar det användaren sa, eller frågar vilken om det är oklart.
+1. **Fråga vilken annons:** Claude väljer inte själv. Har användaren pekat ut en annons
+   entydigt (till exempel "skrivaren" och det finns bara en sådan mapp), bekräfta den med namn.
+   Annars visa annonsmapparna i `<Annonser>` (nyast först) utan förval och be användaren välja.
 2. **Läs in den:** `annons.md` (rubrik, beskrivning, pris, skick, kategori, frakt, mått, bilder)
    och bilderna i `fixade/` i angiven ordning. Saknas bilderna, säg det och be om nya.
 3. **Fyll luckorna:** äldre annonser saknar fält. Claude frågar bara efter det som behövs för den
