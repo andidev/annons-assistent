@@ -6,7 +6,7 @@ på svenska. Claude ber om bilder via mobilen med
 saken är, tar fram priser, skriver annonstexten och fyller i annonsen. Du granskar och
 publicerar själv.
 
-> **Under utveckling.** Installationen nedan fungerar när första versionen är klar. Se
+> **Första versionen, under provning.** Blocket fungerar; Tradera kommer senare. Se
 > [designen](docs/superpowers/specs/2026-12-12-annonsassistent-design.md).
 
 ## Det här behöver du
