@@ -1,5 +1,4 @@
 """Kontrollera att bildfix har det den behöver på den här datorn."""
-import os
 import platform
 from pathlib import Path
 
@@ -7,9 +6,11 @@ from bildfix.bakgrund import STANDARDMODELL
 
 
 def modellfil(modell: str = STANDARDMODELL) -> Path:
-    # rembg sparar modellerna i U2NET_HOME, annars ~/.u2net.
-    mapp = Path(os.environ.get("U2NET_HOME", Path.home() / ".u2net"))
-    return mapp / f"{modell}.onnx"
+    # Fråga rembg var den sparar modellen; platsen har bytts mellan rembg-versioner.
+    from rembg.sessions import sessions_class
+
+    session = next(s for s in sessions_class if s.name() == modell)
+    return Path(session.model_dir()) / f"{modell}.onnx"
 
 
 def kontroll() -> dict[str, object]:
