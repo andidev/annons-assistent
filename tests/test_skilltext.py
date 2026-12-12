@@ -24,3 +24,23 @@ def test_frakt_har_kallor_per_sajt():
 def test_for_stor_for_frakt():
     text = _las("skills/ny-annons/referens/frakt.md")
     assert "ryms inte" in text and "bara hämtning" in text
+
+
+FALT = ["postnummer", "adress", "plattform", "tradera_format", "auktionslangd_dagar",
+        "frakt", "fraktsatt", "textlangd", "huvudbild"]
+
+
+def test_sparade_falt_dokumenterade():
+    text = _las("skills/ny-annons/SKILL.md")
+    for falt in FALT:
+        assert f"`{falt}`" in text, falt
+
+
+def test_princip_tidigare_val():
+    text = _las("skills/ny-annons/SKILL.md")
+    assert "föreslås som standard" in text and "skäl" in text
+
+
+def test_saknade_falt_fragas_ensamma():
+    text = _las("skills/ny-annons/SKILL.md")
+    assert "bara efter det fältet" in text and "Skriv aldrig över" in text

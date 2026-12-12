@@ -5,7 +5,7 @@ description: Hjälper användaren lägga upp en ny begagnatannons på Blocket, s
 
 # Ny annons
 
-Du hjälper användaren sälja en sak på **Blocket**. Användaren är van säljare men inte
+Du hjälper användaren sälja en sak på **Blocket**, **Tradera** eller båda. Användaren är van säljare men inte
 programmerare. Målet är att det ska gå **snabbare och lättare än att göra det för hand**.
 
 ## Regler (gäller hela tiden)
@@ -20,7 +20,12 @@ programmerare. Målet är att det ska gå **snabbare och lättare än att göra 
 - **Märk alltid priser** som *begärt pris*, *slutpris* eller *nypris*.
 - **Läs webbsidan som den ser ut nu.** Lita inte på var fälten låg förra gången.
 - **Cookie-rutor, inloggning och BankID** gör användaren själv. Be om det och vänta.
-- **Postnummer och adress** tas från inställningarna (se Steg 0) och frågas bara första gången.
+- **Tidigare val föreslås som standard**, om det inte finns en anledning till något annat.
+  Säg valet kort i stället för att fråga ("Jag lägger den på Blocket som vanligt"); användaren
+  kan byta för just den här annonsen med ett ord. Avviker du, säg skälet (till exempel att varan
+  är för stor för förra fraktstorleken). Där användaren väljer bland förslag (texter,
+  bildvarianter) visas alternativen ändå, med det senaste valet förvalt.
+- **Alla sparade val** ligger i inställningarna (se Steg 0) och frågas bara när de saknas.
 
 ## Arbetssätt
 
@@ -55,14 +60,32 @@ Säg det till användaren med egna ord och fortsätt om det går.
    kan laddas upp till Blocket. Är den inte det: be användaren starta en ny Code-session med
    mappen `Annonser` vald, eller lägga till mappen i sessionen. Fortsätt sedan.
 3. **Inställningar:** läs `<Annonser>/installningar.json`. Finns den inte där men i
-   `~/Annonser/installningar.json`, kopiera den. Finns den ingenstans, fråga en gång efter
-   postnummer och adress (adressen används där en sajt frågar efter den) och spara
-   `{"postnummer": "12345", "adress": "Gatan 1, 123 45 Orten"}` i `<Annonser>`. Finns den:
-   använd den utan att fråga, men nämn den kort ("Jag använder 12345 Orten som vanligt").
-4. **Skapa annonsmappen nu:** `<Annonser>/<ÅÅÅÅ-MM-DD> <vara>/` om användaren redan sagt vad
+   `~/Annonser/installningar.json`, kopiera den. Fälten är:
+
+   | Fält | Betydelse |
+   | --- | --- |
+   | `postnummer` | säljarens postnummer, t.ex. `"12345"` |
+   | `adress` | säljarens adress, där en sajt frågar efter den |
+   | `plattform` | `"blocket"`, `"tradera"` eller `"bada"` |
+   | `tradera_format` | `"auktion"` eller `"fast_pris"` |
+   | `auktionslangd_dagar` | auktionens längd i dagar (Tradera: 3–14) |
+   | `frakt` | `"frakt"` eller `"hamtning"` (hämtning är alltid tillåten ändå) |
+   | `fraktsatt` | senaste fraktval per sajt, t.ex. `{"blocket": "Medium", "tradera": "Medium 2 kg"}` |
+   | `textlangd` | `"kort"`, `"mellan"` eller `"utforlig"` |
+   | `huvudbild` | `"grundfix"`, `"suddig"` eller `"vit"` |
+
+   Använd det som finns utan att fråga, men nämn det kort ("Jag använder 12345 Orten som
+   vanligt"). Saknas ett fält frågar du bara efter det fältet, när det behövs i flödet – inte
+   allt på en gång. Skriv aldrig över ett fält användaren inte ändrat. När användaren väljer
+   något, också mitt i flödet, sparar du det fältet direkt (läs filen, ändra fältet, skriv
+   tillbaka resten oförändrat). Finns ingen fil: skapa den när första fältet sparas.
+4. **Sajt:** finns `plattform`, säg det ("Jag lägger den på Blocket och Tradera som vanligt").
+   Annars fråga "Blocket, Tradera eller båda?" – första gången tillsammans med frågan om
+   postnummer – och spara svaret.
+5. **Skapa annonsmappen nu:** `<Annonser>/<ÅÅÅÅ-MM-DD> <vara>/` om användaren redan sagt vad
    hen säljer, annars `<Annonser>/<ÅÅÅÅ-MM-DD> ny annons/` (lägg till ` 2`, ` 3` om namnet
    finns). Allt för den här annonsen hamnar där. Lägg aldrig filer direkt i `<Annonser>`.
-5. Om användaren redan sagt vad hen säljer, använd det. Annars börjar du med bilderna.
+6. Om användaren redan sagt vad hen säljer, använd det. Annars börjar du med bilderna.
 
 ## Steg 1: Bilder
 
