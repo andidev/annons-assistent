@@ -20,6 +20,8 @@ name = "bildfix"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "onnxruntime" },
     { name = "pillow" },
     { name = "pillow-heif" },
@@ -34,6 +36,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "numpy", specifier = ">=1.24" },
     { name = "onnxruntime" },
     { name = "pillow", specifier = ">=10.1" },
     { name = "pillow-heif", specifier = ">=0.16" },

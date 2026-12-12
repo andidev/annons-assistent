@@ -99,3 +99,12 @@ def test_for_stor_bild_ger_svenskt_fel(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "forbered", for_stor)
     assert main(["forbered", str(tmp_path / "a.jpg"), str(tmp_path / "b.jpg")]) == 1
     assert "för stor" in capsys.readouterr().err
+
+
+def test_fixa_rotera_via_cli(tmp_path, capsys):
+    src = tmp_path / "a.png"
+    Image.new("RGB", (400, 300), (10, 20, 30)).save(src)
+    ut = tmp_path / "ut.png"
+    assert main(["fixa", str(src), str(ut), "--rotera", "270"]) == 0
+    with Image.open(ut) as im:
+        assert im.size == (300, 400)

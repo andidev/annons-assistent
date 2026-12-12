@@ -101,3 +101,17 @@ def test_rembg_hittar_ett_foremal(tmp_path):
     mask = rembg_segmenterare()(im)
     andel = sum(mask.histogram()[128:]) / (400 * 300)
     assert 0.05 < andel < 0.60
+
+
+def test_suddig_bakgrund_smetar_inte_ut_varan(tmp_path):
+    # Svart vara på vit bakgrund: bakgrunden strax utanför varan ska förbli ljus, inte gråna
+    # av att den svarta varan suddas ut i den (då ser varans kanter suddiga ut).
+    src = tmp_path / "svart.png"
+    im = Image.new("RGB", (400, 300), (255, 255, 255))
+    ImageDraw.Draw(im).rectangle((RUTA[0], RUTA[1], RUTA[2] - 1, RUTA[3] - 1), fill=(0, 0, 0))
+    im.save(src)
+    ut = byt_bakgrund(src, tmp_path / "ut.png", "suddig", rektangel_segmenterare, styrka=12)
+    with Image.open(ut) as b:
+        b = b.convert("RGB")
+        for x, y in [(RUTA[0] - 8, 150), (RUTA[2] + 8, 150), (200, RUTA[1] - 8), (200, RUTA[3] + 8)]:
+            assert min(b.getpixel((x, y))) > 235, (x, y, b.getpixel((x, y)))

@@ -83,3 +83,29 @@ def test_beskarning_galler_bilden_claude_sag(tmp_path):
     with Image.open(fixa(src, tmp_path / "ut.png", vrid=10, beskar=(0.6, 0, 1, 1))) as ut:
         roda = sum(n for n, (r, g, b) in ut.convert("RGB").getcolors(1 << 24) if r > 128 and b < 128)
         assert roda / (ut.size[0] * ut.size[1]) < 0.01
+
+
+def _tvadelad(tmp_path):
+    # Övre halvan röd, nedre blå.
+    src = tmp_path / "tvadelad.png"
+    im = Image.new("RGB", (400, 300), (0, 0, 255))
+    im.paste((255, 0, 0), (0, 0, 400, 150))
+    im.save(src)
+    return src
+
+
+def test_rotera_halvt_varv_vander_bilden(tmp_path):
+    with Image.open(fixa(_tvadelad(tmp_path), tmp_path / "ut.png", rotera=180)) as ut:
+        assert ut.size == (400, 300)
+        assert ut.getpixel((200, 20))[2] > 200  # blått överst nu
+        assert ut.getpixel((200, 280))[0] > 200  # rött nederst
+
+
+def test_rotera_kvartsvarv_byter_bredd_och_hojd(tmp_path):
+    with Image.open(fixa(_tvadelad(tmp_path), tmp_path / "ut.png", rotera=90)) as ut:
+        assert ut.size == (300, 400)
+
+
+def test_rotera_bara_hela_kvartsvarv(tmp_path, bild):
+    with pytest.raises(ValueError, match="90, 180 eller 270"):
+        fixa(bild(tmp_path), tmp_path / "ut.jpg", rotera=45)

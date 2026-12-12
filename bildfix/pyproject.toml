@@ -7,6 +7,7 @@ license = "Apache-2.0"
 dependencies = [
     "pillow>=10.1",  # ImageFont.load_default(size=)
     "pillow-heif>=0.16",
+    "numpy>=1.24",
     "rembg>=2.0.60",
     "onnxruntime",
 ]

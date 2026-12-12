@@ -30,7 +30,11 @@ Använd Blockets kategorier och föreslå en utifrån bilderna:
 
 ## Frakt
 
-Fråga per vara: "Vill du kunna skicka den, eller bara hämtning?" Hämtning är alltid tillåten.
+Fråga **en gång** per vara: "Vill du kunna skicka den, eller bara hämtning?" Ställ frågan
+tillsammans med de andra frågorna efter bilderna (skick, tillbehör). Hämtning är alltid
+tillåten. Svarar användaren inte på just den frågan: skriv bara hämtning, fråga inte igen, och
+nämn det en gång när annonsen är ifylld ("Jag skrev bara hämtning, eftersom vi inte pratade om
+frakt.").
 
 ## Mall för annons.md
 

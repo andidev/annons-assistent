@@ -24,7 +24,9 @@ def inre_rektangel(b: float, h: float, a_rad: float) -> tuple[float, float]:
     return (b * cos_a - h * sin_a) / cos_2a, (h * cos_a - b * sin_a) / cos_2a
 
 
-def _kontrollera(vrid, beskar, ljus, kontrast, varme):
+def _kontrollera(rotera, vrid, beskar, ljus, kontrast, varme):
+    if rotera not in (0, 90, 180, 270):
+        raise ValueError(f"Rotera måste vara 90, 180 eller 270 grader (moturs), inte {rotera}.")
     if not -45 <= vrid <= 45:
         raise ValueError(f"Vridningen måste vara mellan -45 och 45 grader, inte {vrid}.")
     if beskar is not None:
@@ -44,6 +46,7 @@ def _kontrollera(vrid, beskar, ljus, kontrast, varme):
 def fixa(
     src: Path,
     dst: Path,
+    rotera: int = 0,
     vrid: float = 0.0,
     beskar: tuple[float, float, float, float] | None = None,
     ljus: float = 1.0,
@@ -51,12 +54,17 @@ def fixa(
     varme: float = 0.0,
 ) -> Path:
     src, dst = Path(src), Path(dst)
-    _kontrollera(vrid, beskar, ljus, kontrast, varme)
+    _kontrollera(rotera, vrid, beskar, ljus, kontrast, varme)
     if not src.exists():
         raise FileNotFoundError(f"Bilden finns inte: {src}")
 
     with Image.open(src) as original:
         im = original.convert("RGB")
+
+    # Hela kvartsvarv först (bild upp och ner eller på sidan), förlustfritt.
+    if rotera:
+        im = im.transpose({90: Image.Transpose.ROTATE_90, 180: Image.Transpose.ROTATE_180,
+                           270: Image.Transpose.ROTATE_270}[rotera])
 
     # Beskär först: andelarna gäller bilden som Claude tittade på.
     if beskar is not None:

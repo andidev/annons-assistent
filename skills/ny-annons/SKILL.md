@@ -49,17 +49,19 @@ Säg det till användaren med egna ord och fortsätt om det går.
 
 1. Kontrollera att verktyget `request_photo` (SnapToCursor) och Claude i Chrome finns. Saknas
    något: säg det och använd skillen `annons-assistent:installera`.
-2. **Annonsmappen** är `Annonser` i användarens hemkatalog (`~/Annonser`). Den ska vara
-   sessionens arbetsmapp, så att bilderna kan laddas upp till Blocket. Är den inte det: be
-   användaren starta en ny Code-session med mappen `Annonser` vald, eller lägga till mappen i
-   sessionen. Fortsätt sedan.
-3. **Inställningar:** läs `~/Annonser/installningar.json`. Finns den inte, fråga en gång efter
+2. **Mappen Annonser** (`<Annonser>` nedan) är sessionens arbetsmapp om den heter `Annonser`,
+   var den än ligger (till exempel `E:\Anders\Annonser`). Annars är det `Annonser` i
+   användarens hemkatalog (`~/Annonser`). Den ska vara sessionens arbetsmapp, så att bilderna
+   kan laddas upp till Blocket. Är den inte det: be användaren starta en ny Code-session med
+   mappen `Annonser` vald, eller lägga till mappen i sessionen. Fortsätt sedan.
+3. **Inställningar:** läs `<Annonser>/installningar.json`. Finns den inte där men i
+   `~/Annonser/installningar.json`, kopiera den. Finns den ingenstans, fråga en gång efter
    postnummer och adress (adressen används där en sajt frågar efter den) och spara
-   `{"postnummer": "12345", "adress": "Gatan 1, 123 45 Orten"}`. Finns den: använd den utan att
-   fråga, men nämn den kort ("Jag använder 12345 Orten som vanligt").
-4. **Skapa annonsmappen nu:** `~/Annonser/<ÅÅÅÅ-MM-DD> <vara>/` om användaren redan sagt vad
-   hen säljer, annars `~/Annonser/<ÅÅÅÅ-MM-DD> ny annons/` (lägg till ` 2`, ` 3` om namnet
-   finns). Allt för den här annonsen hamnar där. Lägg aldrig filer direkt i `~/Annonser`.
+   `{"postnummer": "12345", "adress": "Gatan 1, 123 45 Orten"}` i `<Annonser>`. Finns den:
+   använd den utan att fråga, men nämn den kort ("Jag använder 12345 Orten som vanligt").
+4. **Skapa annonsmappen nu:** `<Annonser>/<ÅÅÅÅ-MM-DD> <vara>/` om användaren redan sagt vad
+   hen säljer, annars `<Annonser>/<ÅÅÅÅ-MM-DD> ny annons/` (lägg till ` 2`, ` 3` om namnet
+   finns). Allt för den här annonsen hamnar där. Lägg aldrig filer direkt i `<Annonser>`.
 5. Om användaren redan sagt vad hen säljer, använd det. Annars börjar du med bilderna.
 
 ## Steg 1: Bilder

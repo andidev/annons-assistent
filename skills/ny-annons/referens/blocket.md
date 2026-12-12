@@ -14,11 +14,25 @@ betala eller tillval.
    10 MB; ladda upp några bilder i taget om det behövs. Nekas en sökväg, se till att
    annonsmappen är sessionens arbetsmapp (SKILL.md, Steg 0) och försök igen. Fungerar det ändå
    inte, säg till användaren vilka filer hen ska dra in, och i vilken ordning.
-4. **Kategorier och skick:** fälten är egna rullgardinslistor som inte går att sätta direkt.
-   Klicka på listan, flytta med **piltangenterna** och tryck **Enter**. **Kontrollera alltid
-   efteråt** att rätt värde står i fältet. Att skriva början av alternativet valde fel när
-   texten hade å, ä eller ö. När en kategori väljs dyker nästa nivå upp (Underkategori,
-   Produktkategori, Skick).
+4. **Kategorier och skick:** fälten är egna rullgardinslistor som inte går att sätta direkt,
+   och att skriva början av alternativet väljer fel när texten har å, ä eller ö. Gör så här
+   för varje lista, uppifrån och ned (när en lista väljs dyker nästa nivå upp: Underkategori,
+   Produktkategori, Typ, Skick):
+   1. **Läs alternativen och valt nummer** med JavaScript. Listorna ligger i shadow DOM, så
+      `find` och `read_page` ser dem inte:
+      ```js
+      const ut = [];
+      (function gå(r) { r.querySelectorAll('*').forEach(e => {
+        if (e.tagName === 'SELECT') ut.push('[' + e.selectedIndex + '] ' +
+          [...e.options].map((o, i) => i + '=' + o.text).join(', '));
+        if (e.shadowRoot) gå(e.shadowRoot); }); })(document);
+      ut.join('\n')
+      ```
+   2. **Räkna stegen** från valt nummer till det du vill ha. Klicka på listan, tryck **Down**
+      (eller **Up**) så många gånger och sedan **Enter**, i ett och samma `browser_batch`.
+   3. **Läs igen** och kontrollera att rätt nummer är valt. Blev det fel, räkna om och gör om.
+   4. Visar nästa lista fortfarande alternativ från en tidigare vald kategori: ladda om sidan
+      (utkastet är sparat) och läs igen.
 5. **Rubrik, beskrivning och pris:** klicka i fältet och skriv. Kontrollera texten efteråt.
 6. **Postnummer:** från inställningarna. Blocket fyller i orten själv; kontrollera att den
    stämmer. Frågar sidan efter adress, använd adressen från inställningarna.

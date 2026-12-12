@@ -15,6 +15,16 @@ Sök på varans märke och modell (och liknande modeller om det finns få träff
 Använd webbsökning, eller Claude i Chrome om du behöver läsa sidorna. Ta med 3–8 relevanta
 jämförelser och skippa de som är för olika (annat skick, annan modell, delar).
 
+**Varje rad ska ha en direktlänk till just den annonsen**, inte till sökresultatet. Användaren
+vill kunna klicka och se skick och vad som ingick. Sidans text (`get_page_text`) har inga
+länkar. Hämta dem på sökresultatsidan i Claude i Chrome med JavaScript:
+
+```js
+[...new Map([...document.querySelectorAll('a[href*="/item/"]')]
+  .map(a => [a.href.split('?')[0], a.textContent.trim().slice(0, 80)])).entries()]
+  .map(([h, t]) => t + ' | ' + h).join('\n')
+```
+
 ## Visa
 
 En kort tabell:

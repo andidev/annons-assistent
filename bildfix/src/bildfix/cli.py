@@ -39,6 +39,7 @@ def _parser() -> argparse.ArgumentParser:
     x = sub.add_parser("fixa", help="vrid, beskär, ljus, kontrast, värme")
     x.add_argument("src", type=Path)
     x.add_argument("dst", type=Path)
+    x.add_argument("--rotera", type=int, default=0, help="hela kvartsvarv moturs: 90, 180 eller 270")
     x.add_argument("--vrid", type=float, default=0.0)
     x.add_argument("--beskar", type=_beskar)
     x.add_argument("--ljus", type=float, default=1.0)
@@ -65,7 +66,7 @@ def _kor(a: argparse.Namespace) -> Path | None:
     if a.kommando == "forbered":
         return forbered(a.src, a.dst, max_sida=a.max_sida)
     if a.kommando == "fixa":
-        return fixa(a.src, a.dst, vrid=a.vrid, beskar=a.beskar, ljus=a.ljus, kontrast=a.kontrast, varme=a.varme)
+        return fixa(a.src, a.dst, rotera=a.rotera, vrid=a.vrid, beskar=a.beskar, ljus=a.ljus, kontrast=a.kontrast, varme=a.varme)
     if a.kommando == "bakgrund":
         return byt_bakgrund(a.src, a.dst, a.stil, rembg_segmenterare(), styrka=a.styrka)
     if a.kommando == "jamfor":
